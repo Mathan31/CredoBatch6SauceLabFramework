@@ -1,21 +1,22 @@
-import {Page,Locator} from "@playwright/test"
-import { BasePage } from "../core/basePage"
+import { Page,Locator } from "@playwright/test"
+import { BasePage } from "../core/basePage" 
 import { UIActions } from "../actions/uiActions"
 
-export class LoginPage extends BasePage{
+
+export class LoginPage extends BasePage {
 
     private userNameInput: Locator;
     private passwordInput: Locator;
     private loginBtn: Locator;
-    private errorMessage: Locator;
     private uiAction: UIActions;
+    private errorMessage: Locator;
 
     constructor(page: Page){
         super(page);
         this.userNameInput = page.locator("#user-name");
         this.passwordInput = page.locator("#password");
         this.loginBtn = page.locator("#login-button");
-        this.errorMessage = page.locator("//h3[@data-test='error']");
+        this.errorMessage = page.locator("h3[data-test='error']");
         this.uiAction = new UIActions(page);
     }
 
@@ -35,13 +36,13 @@ export class LoginPage extends BasePage{
         await this.uiAction.click(this.loginBtn);
     }
 
-    async performLogin(userName:string,password: string){
+    async performLogin(userName: string,password: string){
         await this.enterUserName(userName);
         await this.enterPassword(password);
         await this.clickOnLogin();
     }
 
     async getErrorMessage(){
-        return await this.uiAction.getText(this.errorMessage);
+       return await this.uiAction.getText(this.errorMessage);
     }
 }
