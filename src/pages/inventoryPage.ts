@@ -29,12 +29,12 @@ export class InventoryPage extends BasePage {
   this.uiActions = new UIActions(page);
  }
 
-    async clickOnMenu(){
+    async clickOnBergerMenu(){
         await this.uiActions.click(this.menuButton);
     }
 
     async clickOnLogout(){
-        await this.clickOnMenu();
+        await this.clickOnBergerMenu();
         await this.uiActions.click(this.logoutLink);
     }
 
