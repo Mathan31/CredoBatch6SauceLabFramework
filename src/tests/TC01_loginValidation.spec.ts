@@ -1,6 +1,4 @@
 import { test } from "../core/customFixtures"
-import { LoginPage } from "../pages/loginPage"
-import { InventoryPage } from "../pages/inventoryPage"
 import { Constants } from "../utils/constants"
 import { ExpectUtil } from "../utils/expectUtil"
 import { StringConstants } from "../utils/stringConstance"

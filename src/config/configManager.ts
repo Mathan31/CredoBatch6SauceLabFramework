@@ -4,7 +4,7 @@ export class ConfigManager {
   }
 
   static isHeadless(): boolean {
-    return false;
+    return true;
   }
 
    static isParallel(): boolean {
